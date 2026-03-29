@@ -16,6 +16,14 @@ Columns run to one side of each switch; the other side connects to the diode **a
 
 ![XIAO RP2040 schematic: matrix nets to Row/Col labels](mcu.png)
 
+### Keyboard Layout
+
+From: https://www.keyboard-layout-editor.com/#/ 
+
+![Keypad](keyboard-layout.png)
+
+And the [generated json](layout.json)
+
 ### Pin mapping (matrix nets → XIAO RP2040)
 
 | Matrix | GPIO / label (Seeed naming) | MCU pin |
