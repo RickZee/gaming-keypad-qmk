@@ -1,4 +1,5 @@
 First you need to set up a QMK environment, here are the relevant links and the QMK documentation:
+
 QMK Website: https://qmk.fm/
 QMK Firmware: https://github.com/qmk/qmk_firmware/tree/master
 You'll probable want the toolbox too 
@@ -23,3 +24,18 @@ GitHub
 GitHub - qmk/qmk_cli: A program to help users work with QMK
 A program to help users work with QMK. Contribute to qmk/qmk_cli development by creating an account on GitHub.
 A program to help users work with QMK. Contribute to qmk/qmk_cli development by creating an account on GitHub.
+
+Pin Layout:
+
+```text
+         ┌──────┐
+     ┌───┘______└───┐
+Row2 ┤ D0      VBUS ├ X
+Col2 ┤ D1       GND ├ GND
+Col3 ┤ D2     +3.3V ├ +3.3V
+Col4 ┤ D3       D10 ├ X
+Col5 ┤ D4        D9 ├ Row1
+Col1 ┤ D5        D8 ├ Row3
+Row4 ┤ D6  B  R  D7 ├ Row5
+     └─────╨──╨─────┘
+```
