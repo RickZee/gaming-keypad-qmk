@@ -1,31 +1,37 @@
-First you need to set up a QMK environment, here are the relevant links and the QMK documentation:
+# Gaming keypad (QMK)
 
-QMK Website: https://qmk.fm/
-QMK Firmware: https://github.com/qmk/qmk_firmware/tree/master
-You'll probable want the toolbox too 
-QMK Toolbox: https://github.com/qmk/qmk_toolbox
-There's a CLI thingy you can use too but I don't think you need it so leave it alone unless you find out that you do need it
-QMK CLI: https://github.com/qmk/qmk_cli
-To make the MCU enter Bootloader mode you need to press and let go the RESET button while holding down the BOOT button, this will make the dev board appear on whatever computer you're using. I don't know how to flash the right firmware so you'll have to figure that out too.
+Custom one-handed keypad built around a **Seeed XIAO RP2040** and a **5×5** switch matrix with **21 keys**. Diodes are wired **column-to-row (COL2ROW)**. This repository tracks hardware notes and a vendored [QMK](https://qmk.fm/) tree for firmware work.
 
-The layout editor I used: (I'll send the raw JSON under this message) https://www.keyboard-layout-editor.com/#/
--------------------------------------------------------------------------------------- 
-QMK Firmware
-Open-source keyboard firmware for Atmel AVR and Arm USB families
-GitHub
-GitHub - qmk/qmk_firmware: Open-source keyboard firmware for Atmel ...
-Open-source keyboard firmware for Atmel AVR and Arm USB families - qmk/qmk_firmware
-Open-source keyboard firmware for Atmel AVR and Arm USB families - qmk/qmk_firmware
-GitHub
-GitHub - qmk/qmk_toolbox: A Toolbox companion for QMK Firmware
-A Toolbox companion for QMK Firmware. Contribute to qmk/qmk_toolbox development by creating an account on GitHub.
-A Toolbox companion for QMK Firmware. Contribute to qmk/qmk_toolbox development by creating an account on GitHub.
-GitHub
-GitHub - qmk/qmk_cli: A program to help users work with QMK
-A program to help users work with QMK. Contribute to qmk/qmk_cli development by creating an account on GitHub.
-A program to help users work with QMK. Contribute to qmk/qmk_cli development by creating an account on GitHub.
+## Hardware
 
-Pin Layout:
+The MCU footprint on the PCB is `XIAO-RP2040-DIP`. The matrix uses rows **Row1**–**Row5** and columns **Col1**–**Col5**; physical layout omits four positions so only 21 switches are populated (see the switch matrix schematic).
+
+### Switch matrix (21 keys, COL2ROW)
+
+![Switch matrix schematic: 21 MX-style switches with diodes column-to-row](schematics.png)
+
+Columns run to one side of each switch; the other side connects to the diode **anode**, and the diode **cathode** ties to the row lines—standard COL2ROW orientation for QMK.
+
+### MCU wiring
+
+![XIAO RP2040 schematic: matrix nets to Row/Col labels](mcu.png)
+
+### Pin mapping (matrix nets → XIAO RP2040)
+
+| Matrix | GPIO / label (Seeed naming) | MCU pin |
+|--------|------------------------------|---------|
+| Row 1  | D9 / P4 (MISO)               | 10      |
+| Row 2  | D0 / P26 (A0)                | 1       |
+| Row 3  | D8 / P2 (SCK)                | 9       |
+| Row 4  | D6 / P0 (TX)                 | 7       |
+| Row 5  | D7 / P1 (RX)                 | 8       |
+| Col 1  | D5 / P7 (SCL)                | 6       |
+| Col 2  | D1 / P27 (A1)                | 2       |
+| Col 3  | D2 / P28 (A2)                | 3       |
+| Col 4  | D3 / P29 (A3)                | 4       |
+| Col 5  | D4 / P6 (SDA)                | 5       |
+
+Pin layout on the module (matches the silk-style labels above):
 
 ```text
          ┌──────┐
@@ -39,3 +45,30 @@ Col1 ┤ D5        D8 ├ Row3
 Row4 ┤ D6  B  R  D7 ├ Row5
      └─────╨──╨─────┘
 ```
+
+## QMK resources
+
+- [QMK](https://qmk.fm/) — project home  
+- [qmk_firmware](https://github.com/qmk/qmk_firmware) — upstream firmware source  
+- [QMK Toolbox](https://github.com/qmk/qmk_toolbox) — GUI for flash and bootloader workflows  
+- [QMK CLI](https://github.com/qmk/qmk_cli) — `qmk` command-line tool (`qmk compile`, `qmk flash`, etc.) once a keyboard target exists in the tree  
+
+Setup and documentation: [QMK docs](https://docs.qmk.fm/).
+
+## Bootloader and flashing
+
+1. Hold **BOOT**, press and release **RESET**, then release **BOOT**. The XIAO RP2040 should enumerate as a USB device (typically a **UF2** mass-storage bootloader volume).
+2. Flash a built **`.uf2`** with QMK Toolbox or by copying it onto that volume. See [Flashing firmware](https://docs.qmk.fm/#/newbs_flashing) for the full workflow.
+
+Firmware integration for this keypad (keyboard definition under `qmk_firmware/keyboards/…`) is still **in progress**. When a `keyboard` and `keymap` target exist, you will be able to use the CLI roughly like:
+
+```bash
+qmk compile -kb <vendor>/<keyboard> -km <keymap>
+qmk flash -kb <vendor>/<keyboard> -km <keymap>
+```
+
+Until then, use the hardware sections above when creating or adapting a QMK board.
+
+## Layout
+
+The key layout was prototyped in [Keyboard Layout Editor](https://www.keyboard-layout-editor.com/#/). Add a KLE JSON export to this repository if you want the layout versioned alongside the hardware.
