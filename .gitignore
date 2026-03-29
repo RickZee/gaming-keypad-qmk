@@ -1,0 +1,68 @@
+# --- Environment & credentials (never commit secrets) ---
+.env
+.env.local
+.env.*.local
+.envrc
+*.pem
+*.p12
+*.pfx
+*.cer
+*.crt
+secrets/
+.secrets/
+# Root-only names often used for local API keys / cloud auth
+/credentials
+/credentials.json
+**/credentials.json
+.aws/
+.azure/
+.config/gcloud/
+*.secret
+*.secrets
+*_history
+.netrc
+.git-credentials
+npmrc.local
+
+# SSH / auth material (use ssh-agent or OS keychain)
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.ppk
+
+# --- OS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Editors & tooling ---
+*.swp
+*.swo
+*~
+.idea/
+*.sublime-*
+
+# --- Python (QMK CLI / local scripts at repo root) ---
+.venv/
+venv/
+env/
+.python-version
+__pycache__/
+*.py[cod]
+*$py.class
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# --- Build / flash artifacts often placed next to the repo ---
+build/
+dist/
+*.hex
+*.uf2
+*.bin
+*.elf
+*.map
